@@ -70,12 +70,21 @@ public class OpenVpnManagementIf {
         setManagementConnectionStatus(ManagementConnectionStatus.Disconnected);
 
         watchService = FileSystems.getDefault().newWatchService();
-        socketPath
-                .getParent()
-                .register(
-                        watchService,
-                        StandardWatchEventKinds.ENTRY_CREATE
-                );
+        try {
+            socketPath
+                    .getParent()
+                    .register(
+                            watchService,
+                            StandardWatchEventKinds.ENTRY_CREATE
+                    );
+        } catch (IOException ex) {
+            log.warn("Cannot add watcher on %s: %s"
+                    .formatted(
+                            socketPath.getParent().toString(),
+                            ex.getMessage()
+                    )
+            );
+        }
 
         executorService = Executors.newFixedThreadPool(5);
     }
