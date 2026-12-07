@@ -40,7 +40,7 @@ Administration server for openVPN
 
 %build
 mvn --no-transfer-progress -Pproduction -DskipGenerateGitProperties=true package
-make -f /usr/share/selinux/devel/Makefile arachne.pp
+make -f /usr/share/selinux/devel/Makefile -C src/main/selinux/ arachne.pp
 
 %install
 mkdir -pv %{buildroot}/%{_datadir}/%{name}
