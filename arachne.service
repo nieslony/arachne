@@ -6,7 +6,7 @@ Wants=openvpn-server@arachne-site.service
 
 [Service]
 User=arachne
-ExecStart=/usr/share/arachne/Arachne.jar  --workdir=/var/lib/arachne
+ExecStart=java -jar /usr/share/arachne/Arachne.jar  --workdir=/var/lib/arachne
 WorkingDirectory=/var/lib/arachne
 SuccessExitStatus=143
 Restart=always
