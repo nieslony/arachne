@@ -49,7 +49,7 @@ install -v %{_builddir}/%{?buildsubdir}/target/Arachne.jar %{buildroot}/%{_datad
 install -v %{name}.service %{buildroot}/%{_unitdir}
 
 install -d %{buildroot}%{_datadir}/selinux/packages
-install -m 0644 arachne.pp %{buildroot}%{_datadir}/selinux/packages
+install -m 0644 src/main/selinux/arachne.pp %{buildroot}%{_datadir}/selinux/packages
 
 %pre
 %selinux_relabel_pre -s %{selinuxtype}
