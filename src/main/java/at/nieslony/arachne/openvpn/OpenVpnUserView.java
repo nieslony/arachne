@@ -119,6 +119,8 @@ public class OpenVpnUserView extends VerticalLayout {
         tabSheet.add("DNS", createDnsPage());
         tabSheet.add("Routing", createRoutingPage());
         tabSheet.add("Authentication", createAuthPage());
+        tabSheet.setWidthFull();
+        tabSheet.setHeightFull();
 
         add(
                 tabSheet,
